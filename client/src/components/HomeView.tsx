@@ -1,98 +1,155 @@
 import { motion } from "framer-motion";
-import { Brain, ScanLine, MessageSquare, Shield, Zap, Activity } from "lucide-react";
+import {
+  Brain,
+  ScanLine,
+  MessageSquare,
+  Shield,
+  Zap,
+  Activity,
+  ChevronRight,
+} from "lucide-react";
 
 interface HomeViewProps {
   onNavigate: (tab: string) => void;
 }
 
 export function HomeView({ onNavigate }: HomeViewProps) {
+  const containerVariants = {
+    hidden: { opacity: 0 },
+    show: {
+      opacity: 1,
+      transition: { staggerChildren: 0.1, delayChildren: 0.3 },
+    },
+  };
+
+  const itemVariants = {
+    hidden: { opacity: 0, y: 20 },
+    show: {
+      opacity: 1,
+      y: 0,
+      transition: { type: "spring", stiffness: 100, damping: 15 },
+    },
+  };
+
   const features = [
     {
       icon: ScanLine,
       title: "MRI Analysis",
-      desc: "Upload brain MRI scans for instant AI-powered tumor classification with Grad-CAM visualization.",
+      desc: "Instant tumor classification with visual heatmap explanation.",
       action: "analysis",
     },
     {
       icon: MessageSquare,
       title: "AI Chat Assistant",
-      desc: "Get instant answers about brain tumors, treatment options, and neurological conditions.",
+      desc: "Ask neurological questions powered by medical AI.",
       action: "chat",
     },
     {
       icon: Shield,
-      title: "Reliable & Accurate",
-      desc: "Built on deep learning models trained on thousands of annotated medical images.",
+      title: "Diagnostic Integrity",
+      desc: "Validated against thousands of annotated imaging datasets.",
       action: null,
     },
   ];
 
   return (
-    <div className="max-w-3xl mx-auto space-y-10">
-      {/* Hero */}
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.6 }}
-        className="text-center space-y-4"
-      >
-        <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-primary/10 border border-primary/20 mb-2">
-          <Zap className="w-3 h-3 text-primary" />
-          <span className="text-[11px] font-medium text-primary">AI-Powered Diagnostics</span>
+    <motion.div
+      variants={containerVariants}
+      initial="hidden"
+      animate="show"
+      className="max-w-4xl mx-auto space-y-12 py-6"
+    >
+      {/* HERO */}
+      <motion.div variants={itemVariants} className="text-center space-y-4">
+        <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full 
+        bg-[#E0F7FA] dark:bg-[#0EA5A4]/20 border border-[#0EA5A4]/20">
+
+          <Zap className="w-3 h-3 text-[#0EA5A4]" />
+          <span className="text-[10px] font-semibold text-[#0EA5A4] uppercase tracking-widest">
+            Medical AI System v2.0
+          </span>
         </div>
-        <h1 className="text-4xl md:text-5xl font-extrabold text-foreground tracking-tight leading-tight">
-          Brain Tumor Detection
-          <br />
-          <span className="glow-text">Powered by AI</span>
+
+        <h1 className="text-5xl md:text-6xl font-extrabold tracking-tight 
+        text-[#0F172A] dark:text-white">
+          Neuro<span className="text-[#0EA5A4]">AI</span>
         </h1>
-        <p className="text-base text-muted-foreground max-w-lg mx-auto leading-relaxed">
-          Upload MRI scans, receive instant AI classification, and explore tumor insights through an intelligent chat interface.
+
+        <p className="text-sm text-gray-600 dark:text-gray-400 max-w-md mx-auto">
+          Advanced neural imaging platform for rapid and reliable brain pathology detection.
         </p>
       </motion.div>
 
-      {/* Stats Row */}
+      {/* STATS */}
       <motion.div
-        initial={{ opacity: 0, y: 16 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ delay: 0.2, duration: 0.5 }}
-        className="grid grid-cols-3 gap-4"
+        variants={itemVariants}
+        className="grid grid-cols-3 gap-5"
       >
         {[
-          { icon: Activity, label: "Model Accuracy", value: "96.5%" },
-          { icon: Brain, label: "Tumor Types", value: "4 Classes" },
-          { icon: ScanLine, label: "Processing Time", value: "<2s" },
+          { icon: Activity, label: "Accuracy", value: "96.5%" },
+          { icon: Brain, label: "Model Version", value: "v4-Core" },
+          { icon: ScanLine, label: "Latency", value: "<1.2s" },
         ].map((stat, i) => (
-          <div key={i} className="glass-card p-4 text-center">
-            <stat.icon className="w-5 h-5 text-primary mx-auto mb-2" />
-            <p className="text-xl font-bold font-mono text-foreground">{stat.value}</p>
-            <p className="text-[10px] text-muted-foreground mt-0.5">{stat.label}</p>
+          <div
+            key={i}
+            className="bg-white dark:bg-[#1E293B]
+            border border-gray-200 dark:border-white/10
+            shadow-sm rounded-2xl p-6 transition"
+          >
+            <stat.icon className="w-5 h-5 text-[#0EA5A4] mb-3" />
+            <p className="text-2xl font-bold text-[#0F172A] dark:text-white">
+              {stat.value}
+            </p>
+            <p className="text-xs text-gray-500 dark:text-gray-400 uppercase tracking-wider mt-1">
+              {stat.label}
+            </p>
           </div>
         ))}
       </motion.div>
 
-      {/* Feature Cards */}
+      {/* FEATURES */}
       <div className="grid gap-4">
         {features.map((feature, i) => (
           <motion.div
             key={i}
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.3 + i * 0.1, duration: 0.4 }}
+            variants={itemVariants}
+            whileHover={feature.action ? { scale: 1.02 } : {}}
             onClick={() => feature.action && onNavigate(feature.action)}
-            className={`glass-card-hover p-5 flex items-start gap-4 ${
-              feature.action ? "cursor-pointer" : ""
+            className={`bg-white dark:bg-[#1E293B]
+            border border-gray-200 dark:border-white/10
+            rounded-2xl p-6 flex items-center gap-5
+            transition shadow-sm ${
+              feature.action ? "cursor-pointer hover:shadow-md" : "opacity-80"
             }`}
           >
-            <div className="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center shrink-0">
-              <feature.icon className="w-5 h-5 text-primary" />
+            <div className="w-12 h-12 rounded-xl 
+            bg-[#E0F2FE] dark:bg-[#0EA5A4]/20 
+            flex items-center justify-center">
+              <feature.icon className="w-5 h-5 text-[#0EA5A4]" />
             </div>
-            <div>
-              <h3 className="text-sm font-semibold text-foreground mb-1">{feature.title}</h3>
-              <p className="text-xs text-muted-foreground leading-relaxed">{feature.desc}</p>
+
+            <div className="flex-1">
+              <h3 className="text-sm font-semibold text-[#0F172A] dark:text-white">
+                {feature.title}
+              </h3>
+              <p className="text-xs text-gray-500 dark:text-gray-400 mt-1">
+                {feature.desc}
+              </p>
             </div>
+
+            {feature.action && (
+              <ChevronRight className="w-4 h-4 text-gray-400 dark:text-gray-300" />
+            )}
           </motion.div>
         ))}
       </div>
-    </div>
+
+      {/* FOOTER */}
+      <motion.div variants={itemVariants} className="text-center pt-4">
+        <p className="text-[10px] text-gray-400 dark:text-gray-500 uppercase tracking-widest">
+          Secure Medical Interface • Zero Data Retention
+        </p>
+      </motion.div>
+    </motion.div>
   );
 }

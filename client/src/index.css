@@ -1,8 +1,10 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap');
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap');
+
 
 @layer base {
   :root {
@@ -67,6 +69,38 @@
     @apply bg-background text-foreground font-sans antialiased;
     font-family: 'Inter', system-ui, sans-serif;
   }
+}
+
+/* Update your :root in index.css */
+@layer base {
+  :root {
+    --background: 230 35% 3%; /* Much deeper dark */
+    --foreground: 210 20% 98%;
+    
+    --primary: 185 100% 50%; /* Electric Cyan */
+    --primary-foreground: 230 35% 5%;
+    
+    --card: 230 25% 7%;
+    --glass: 230 25% 10%;
+    --glass-border: 185 100% 50%;
+    
+    --glow-primary: 185 100% 50%;
+    --surface-elevated: 230 25% 12%;
+  }
+}
+
+/* Add a Scanning Animation for the MRI */
+@keyframes scan {
+  0% { transform: translateY(-100%); opacity: 0; }
+  50% { opacity: 1; }
+  100% { transform: translateY(100%); opacity: 0; }
+}
+
+.medical-scan-line {
+  height: 2px;
+  background: linear-gradient(90deg, transparent, hsl(var(--primary)), transparent);
+  box-shadow: 0 0 15px hsl(var(--primary));
+  animation: scan 2.5s linear infinite;
 }
 
 @layer utilities {
